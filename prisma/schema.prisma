@@ -1,0 +1,204 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  String               @id @default(uuid())
+  clerkId             String               @unique
+  email               String               @unique
+  firstName           String?
+  lastName            String?
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  income              Income[]
+  expense             Expense[]
+  recurringBill       RecurringBill[]
+  familySupport       FamilySupport[]
+  savingsGoal         SavingsGoal[]
+  selfInvestment      SelfInvestment[]
+  businessInvestment  BusinessInvestment[]
+  budgetAllocation    BudgetAllocation[]
+  financialHealthScore FinancialHealthScore[]
+  notification        Notification[]
+  cashFlowForecast    CashFlowForecast[]
+}
+
+model Income {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  amount    Decimal
+  source    String
+  date      DateTime
+  category  String
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([date])
+}
+
+model Expense {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  amount      Decimal
+  date        DateTime
+  category    String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId])
+  @@index([date])
+  @@index([category])
+}
+
+model RecurringBill {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  name        String
+  amount      Decimal
+  dueDate     DateTime
+  frequency   String
+  autoGenerate Boolean  @default(false)
+  status      String   @default("Pending")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId])
+  @@index([dueDate])
+  @@index([status])
+}
+
+model FamilySupport {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+  amount     Decimal
+  date       DateTime
+  type       String
+  monthlyGoal Decimal
+  notes      String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([userId])
+  @@index([date])
+}
+
+model SavingsGoal {
+  id           String   @id @default(uuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id])
+  name         String
+  targetAmount Decimal
+  currentAmount Decimal  @default(0)
+  deadline     DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model SelfInvestment {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  amount      Decimal
+  date        DateTime
+  category    String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId])
+  @@index([date])
+  @@index([category])
+}
+
+model BusinessInvestment {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  amount      Decimal
+  date        DateTime
+  category    String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId])
+  @@index([date])
+  @@index([category])
+}
+
+model BudgetAllocation {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  weekStart   DateTime
+  weeklyIncome Decimal
+  parents     Decimal
+  billsFund   Decimal
+  food        Decimal
+  savings     Decimal
+  business    Decimal
+  learning    Decimal
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId])
+  @@index([weekStart])
+}
+
+model FinancialHealthScore {
+  id               String  @id @default(uuid())
+  userId           String
+  user             User    @relation(fields: [userId], references: [id])
+  score            Int
+  savingsRate      Decimal
+  debtRatio        Decimal
+  emergencyFund    Decimal
+  billPayments     Decimal
+  budgetCompliance Decimal
+  calculatedAt     DateTime @default(now())
+
+  @@index([userId])
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  title     String
+  message   String
+  type      String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([isRead])
+}
+
+model CashFlowForecast {
+  id              String   @id @default(uuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id])
+  forecastType    String
+  expectedIncome  Decimal
+  expectedExpenses Decimal
+  projectedBalance Decimal
+  forecastDate    DateTime
+  createdAt       DateTime @default(now())
+
+  @@index([userId])
+  @@index([forecastType])
+}
