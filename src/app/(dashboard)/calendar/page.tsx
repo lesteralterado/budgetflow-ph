@@ -1,30 +1,18 @@
 "use client";
 
-import { useRecurringIncome } from '@/hooks/useRecurringIncome';
-import { useBills } from '@/hooks/useBills';
-import { useIncome } from '@/hooks/useIncome';
-import { formatDate, formatCurrency } from '@/lib/utils';
+import { useState } from 'react';
 import CalendarView from '@/components/calendar/CalendarView';
 import { Button } from '@/components/ui/button';
-import { useState } from 'react';
+import { seedData } from '@/lib/seed-data';
 
 export default function CalendarPage() {
-  const { data: recurringIncome, isLoading: loadingRecurringIncome } = useRecurringIncome();
-  const { data: bills, isLoading: loadingBills } = useBills();
-  const { data: income, isLoading: loadingIncome } = useIncome();
-
-  const isLoading = loadingRecurringIncome || loadingBills || loadingIncome;
   const [currentDate, setCurrentDate] = useState(new Date());
 
-  if (isLoading) {
-    return <div className="flex h-[600px] items-center justify-center">Loading...</div>;
-  }
-
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 px-2 sm:px-0">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Calendar</h1>
-        <div className="space-x-2">
+        <h1 className="text-xl font-bold sm:text-2xl">Calendar</h1>
+        <div className="flex gap-1 sm:space-x-2">
           <Button variant="outline" size="sm" onClick={() => setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1))}>
             ‹
           </Button>
@@ -34,9 +22,9 @@ export default function CalendarPage() {
         </div>
       </div>
       <CalendarView
-        recurringIncome={recurringIncome || []}
-        bills={bills || []}
-        income={income || []}
+        recurringIncome={seedData.recurringIncome}
+        bills={seedData.bills}
+        income={seedData.income}
         currentDate={currentDate}
       />
     </div>

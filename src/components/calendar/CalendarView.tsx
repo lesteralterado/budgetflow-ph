@@ -163,16 +163,16 @@ export default function CalendarView({
 
   return (
     <div className="space-y-4">
-      <div className="flex justify-between text-lg font-semibold">
+      <div className="flex justify-between text-base font-semibold sm:text-lg">
         <div>
           {['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][month]} {year}
         </div>
       </div>
 
-      <div className="grid grid-cols-7 gap-2">
+      <div className="grid grid-cols-7 gap-1 sm:gap-2">
         {/* Days of the week header */}
         {shiftedDaysOfWeek.map((day) => (
-          <div key={day} className="text-xs font-medium text-center text-muted-foreground">
+          <div key={day} className="text-[10px] font-medium text-center text-muted-foreground sm:text-xs">
             {day}
           </div>
         ))}
