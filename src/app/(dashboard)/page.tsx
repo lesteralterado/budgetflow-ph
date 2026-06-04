@@ -3,7 +3,6 @@ import { ExpensePieChart } from '@/components/charts/expense-pie-chart';
 import { CashFlowBarChart } from '@/components/charts/cash-flow-bar-chart';
 import { SavingsLineChart } from '@/components/charts/savings-line-chart';
 import { UpcomingBills } from '@/components/dashboard/upcoming-bills';
-import { PH_CURRENCY } from '@/constants';
 
 export default function DashboardPage() {
   return (

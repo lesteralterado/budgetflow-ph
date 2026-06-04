@@ -87,6 +87,20 @@ export interface RecurringBill {
   updatedAt: Date;
 }
 
+export interface RecurringIncome {
+  id: string;
+  userId: string;
+  name: string;
+  amount: number;
+  frequency: BillFrequency;
+  startDate: Date;
+  endDate?: Date | null;
+  autoGenerate: boolean;
+  status: 'Active' | 'Paused' | 'Cancelled';
+  createdAt: Date;
+  updatedAt: Date;
+}
+
 export interface FamilySupport {
   id: string;
   userId: string;
@@ -180,6 +194,14 @@ export interface CashFlowForecast {
   createdAt: Date;
 }
 
+export interface PaginatedResponse<T> {
+  data: T[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
 export interface DashboardSummary {
   monthlyIncome: number;
   monthlyExpenses: number;
@@ -188,12 +210,4 @@ export interface DashboardSummary {
   learningFund: number;
   familySupportTotal: number;
   familySupportGoal: number;
-}
-
-export interface PaginatedResponse<T> {
-  data: T[];
-  total: number;
-  page: number;
-  limit: number;
-  totalPages: number;
 }

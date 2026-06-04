@@ -1,9 +1,12 @@
 'use client';
 
-import { UserButton } from '@clerk/nextjs';
 import { Button } from '@/components/ui/button';
 import { Bell, Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
+import dynamic from 'next/dynamic';
+
+const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === 'true';
+const UserButton = dynamic(() => import('@clerk/nextjs').then(mod => mod.UserButton), { ssr: false });
 
 export function Header() {
   const { theme, setTheme } = useTheme();
@@ -26,7 +29,7 @@ export function Header() {
         <Bell className="h-4 w-4" />
         <span className="sr-only">Notifications</span>
       </Button>
-      <UserButton />
+      {!DEMO_MODE && <UserButton />}
     </header>
   );
 }

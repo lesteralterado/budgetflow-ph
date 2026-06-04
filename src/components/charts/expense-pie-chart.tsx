@@ -25,15 +25,33 @@ const COLORS = [
 ];
 
 export function ExpensePieChart() {
-  const { data, isLoading } = useDashboardCharts();
+  const { data, isLoading, error } = useDashboardCharts();
 
-  if (isLoading) {
+  if (isLoading || !data) {
     return <Skeleton className="h-64 w-full" />;
   }
 
-  const chartData = Object.entries(data.expenseByCategory)
-    .filter(([_, value]) => value > 0)
-    .map(([name, value]) => ({ name, value }));
+  if (error) {
+    return (
+      <div className="rounded-lg border bg-card p-4">
+        <h3 className="mb-4 text-lg font-semibold">Expenses by Category</h3>
+        <p className="text-center text-destructive">Failed to load chart data</p>
+      </div>
+    );
+  }
+
+   const chartData = Object.entries(data.expenseByCategory)
+      .filter(([_, value]) => Number(value) > 0)
+      .map(([name, value]) => ({ name, value: Number(value) }));
+
+  if (chartData.length === 0) {
+    return (
+      <div className="rounded-lg border bg-card p-4">
+        <h3 className="mb-4 text-lg font-semibold">Expenses by Category</h3>
+        <p className="text-center text-muted-foreground">No expense data available</p>
+      </div>
+    );
+  }
 
   return (
     <div className="rounded-lg border bg-card p-4">

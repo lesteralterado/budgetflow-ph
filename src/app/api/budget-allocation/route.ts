@@ -1,8 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
-import { auth } from '@clerk/nextjs/server';
 import { budgetAllocationSchema } from '@/lib/validation';
-import { getWeekStart } from '@/lib/utils';
 
 const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === 'true';
 
@@ -27,7 +24,9 @@ export async function GET(request: NextRequest) {
       ]});
     }
 
-    const { userId } = auth();
+    const { prisma } = await import('@/lib/prisma');
+    const { auth } = await import('@clerk/nextjs/server');
+    const { userId } = await auth();
     
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -56,19 +55,23 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  if (DEMO_MODE) {
-    const body = await request.json();
-    return NextResponse.json({ 
-      ...body, 
-      id: `ba-demo-${Date.now()}`,
-      weekStart: new Date(),
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    }, { status: 201 });
-  }
-
   try {
-    const { userId } = auth();
+    if (DEMO_MODE) {
+      const body = await request.json().catch(() => ({}));
+      const { getWeekStart } = await import('@/lib/utils');
+      return NextResponse.json({ 
+        ...body, 
+        id: `ba-demo-${Date.now()}`,
+        weekStart: getWeekStart(),
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      }, { status: 201 });
+    }
+
+    const { prisma } = await import('@/lib/prisma');
+    const { auth } = await import('@clerk/nextjs/server');
+    const { getWeekStart } = await import('@/lib/utils');
+    const { userId } = await auth();
     
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -103,3 +106,5 @@ export async function POST(request: NextRequest) {
     );
   }
 }
+
+

@@ -1,17 +1,21 @@
-import { auth } from '@clerk/nextjs/server';
 import { redirect } from 'next/navigation';
 import { Sidebar } from '@/components/layout/sidebar';
 import { Header } from '@/components/layout/header';
+
+const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === 'true';
 
 export default async function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const { userId } = auth();
-
-  if (!userId) {
-    redirect('/sign-in');
+  if (!DEMO_MODE) {
+    const { auth } = await import('@clerk/nextjs/server');
+    const { userId } = await auth();
+  
+    if (!userId) {
+      redirect('/sign-in');
+    }
   }
 
   return (

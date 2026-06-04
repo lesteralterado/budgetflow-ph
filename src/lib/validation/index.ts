@@ -75,3 +75,13 @@ export const budgetAllocationSchema = z.object({
   business: z.number().min(0),
   learning: z.number().min(0),
 });
+
+export const recurringIncomeSchema = z.object({
+  name: z.string().min(1, 'Income name is required'),
+  amount: z.number().positive('Amount must be positive'),
+  frequency: z.enum(BILL_FREQUENCIES),
+  startDate: z.preprocess((arg) => new Date(arg as string), z.date()),
+  endDate: z.preprocess((arg) => (arg ? new Date(arg as string) : undefined), z.date().optional()),
+  autoGenerate: z.boolean().optional().default(false),
+  status: z.enum(['Active', 'Paused', 'Cancelled'] as const).optional().default('Active'),
+});

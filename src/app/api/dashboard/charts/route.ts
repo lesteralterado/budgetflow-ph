@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { seedData } from '@/lib/seed-data';
+import type { ExpenseCategory } from '@/types';
 
 const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === 'true';
 
@@ -11,10 +12,8 @@ export async function GET(request: NextRequest) {
 
     const prisma = (await import('@/lib/prisma')).prisma;
     const { auth } = await import('@clerk/nextjs/server');
-    const { ExpenseCategory } = await import('@/types');
-    
-    const { userId } = auth();
-    
+    const { userId } = await auth();
+
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
@@ -34,11 +33,8 @@ export async function GET(request: NextRequest) {
       where: { userId: user.id, date: { gte: firstDayOfMonth } },
     });
 
-    const expenseByCategory: Record<ExpenseCategory, number> = {} as Record<
-      ExpenseCategory,
-      number
-    >;
-    const expenseCategories: ExpenseCategory[] = [
+    const expenseByCategory: Record<string, number> = {};
+    const expenseCategories: string[] = [
       'Food',
       'Transportation',
       'Bills',
@@ -55,7 +51,10 @@ export async function GET(request: NextRequest) {
     });
 
     expenses.forEach((expense) => {
-      expenseByCategory[expense.category] += Number(expense.amount);
+      const cat = expense.category as string;
+      if (cat in expenseByCategory) {
+        expenseByCategory[cat] += Number(expense.amount);
+      }
     });
 
     const weeklyCashFlow = [];
@@ -97,7 +96,7 @@ export async function GET(request: NextRequest) {
     }));
 
     return NextResponse.json({
-      expenseByCategory,
+      expenseByCategory: expenseByCategory as Record<ExpenseCategory, number>,
       weeklyCashFlow,
       savingsGrowth,
     });

@@ -1,23 +1,28 @@
 import {
   Income,
-  IncomeFormData,
   Expense,
-  ExpenseFormData,
-  ExpenseSummary,
   RecurringBill,
-  RecurringBillFormData,
   SavingsGoal,
-  SavingsGoalFormData,
   FamilySupport,
-  FamilySupportFormData,
   SelfInvestment,
-  SelfInvestmentFormData,
   BusinessInvestment,
-  BusinessInvestmentFormData,
   CashFlowForecast,
   FinancialHealthScore,
+  RecurringIncome,
 } from '@/types';
-import { DashboardSummary, DashboardCharts } from '@/types/form';
+import {
+  IncomeFormData,
+  ExpenseFormData,
+  ExpenseSummary,
+  RecurringBillFormData,
+  SavingsGoalFormData,
+  FamilySupportFormData,
+  SelfInvestmentFormData,
+  BusinessInvestmentFormData,
+  DashboardSummary,
+  DashboardCharts,
+  RecurringIncomeFormData,
+} from '@/types/form';
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000/api';
@@ -125,7 +130,33 @@ export const api = {
       }),
   },
 
-  dashboard: {
+   budgetAllocation: {
+     getAll: () => apiClient<{ data: any }>('/budget-allocation'),
+     create: (data: any) =>
+       apiClient<any>('/budget-allocation', {
+         method: 'POST',
+         body: JSON.stringify(data),
+       }),
+   },
+
+   recurringIncome: {
+     getAll: () => apiClient<{ data: RecurringIncome[] }>('/recurring-income'),
+     get: (id: string) => apiClient<RecurringIncome>(`/recurring-income/${id}`),
+     create: (data: RecurringIncomeFormData) =>
+       apiClient<RecurringIncome>('/recurring-income', {
+         method: 'POST',
+         body: JSON.stringify(data),
+       }),
+     update: (id: string, data: Partial<RecurringIncomeFormData>) =>
+       apiClient<RecurringIncome>(`/recurring-income/${id}`, {
+         method: 'PUT',
+         body: JSON.stringify(data),
+       }),
+     delete: (id: string) =>
+       apiClient<void>(`/recurring-income/${id}`, { method: 'DELETE' }),
+   },
+
+   dashboard: {
     summary: () => apiClient<DashboardSummary>('/dashboard/summary'),
     charts: () => apiClient<DashboardCharts>('/dashboard/charts'),
   },

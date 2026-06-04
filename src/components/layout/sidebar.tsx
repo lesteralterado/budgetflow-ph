@@ -21,7 +21,7 @@ const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/income', icon: Wallet, label: 'Income' },
   { href: '/expenses', icon: Receipt, label: 'Expenses' },
-  { href: '/bills', icon: Calendar, label: 'Bills' },
+  { href: '/calendar', icon: Calendar, label: 'Calendar' },
   { href: '/family', icon: Users, label: 'Family Support' },
   { href: '/savings', icon: PiggyBank, label: 'Savings' },
   { href: '/self', icon: BookOpen, label: 'Self-Investment' },

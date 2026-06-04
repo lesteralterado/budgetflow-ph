@@ -1,23 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
-import { auth } from '@clerk/nextjs/server';
 import { seedData } from '@/lib/seed-data';
 
 const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === 'true';
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     if (DEMO_MODE) {
-      const item = seedData.income.find(e => e.id === params.id);
+      const item = seedData.income.find(e => e.id === id);
       if (!item) return NextResponse.json({ error: 'Income not found' }, { status: 404 });
       return NextResponse.json(item);
     }
 
-    const { userId } = auth();
-    
+    const { prisma } = await import('@/lib/prisma');
+    const { auth } = await import('@clerk/nextjs/server');
+    const { userId } = await auth();
+
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
@@ -31,7 +32,7 @@ export async function GET(
     }
 
     const income = await prisma.income.findFirst({
-      where: { id: params.id, userId: user.id },
+      where: { id, userId: user.id },
     });
 
     if (!income) {
@@ -49,18 +50,21 @@ export async function GET(
 
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     if (DEMO_MODE) {
-      const body = await request.json();
-      const item = seedData.income.find(e => e.id === params.id);
+      const body = await request.json().catch(() => ({}));
+      const item = seedData.income.find(e => e.id === id);
       if (!item) return NextResponse.json({ error: 'Income not found' }, { status: 404 });
       return NextResponse.json({ ...item, ...body, updatedAt: new Date() });
     }
 
-    const { userId } = auth();
-    
+    const { prisma } = await import('@/lib/prisma');
+    const { auth } = await import('@clerk/nextjs/server');
+    const { userId } = await auth();
+
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
@@ -75,7 +79,7 @@ export async function PUT(
 
     const body = await request.json();
     const income = await prisma.income.updateMany({
-      where: { id: params.id, userId: user.id },
+      where: { id, userId: user.id },
       data: body,
     });
 
@@ -84,7 +88,7 @@ export async function PUT(
     }
 
     const updated = await prisma.income.findUnique({
-      where: { id: params.id },
+      where: { id },
     });
 
     return NextResponse.json(updated);
@@ -98,15 +102,18 @@ export async function PUT(
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     if (DEMO_MODE) {
       return NextResponse.json({ success: true });
     }
 
-    const { userId } = auth();
-    
+    const { prisma } = await import('@/lib/prisma');
+    const { auth } = await import('@clerk/nextjs/server');
+    const { userId } = await auth();
+
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
@@ -120,7 +127,7 @@ export async function DELETE(
     }
 
     const deleted = await prisma.income.deleteMany({
-      where: { id: params.id, userId: user.id },
+      where: { id, userId: user.id },
     });
 
     if (deleted.count === 0) {

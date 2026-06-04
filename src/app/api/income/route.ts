@@ -1,6 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
-import { auth } from '@clerk/nextjs/server';
 import { incomeSchema } from '@/lib/validation';
 import { seedData } from '@/lib/seed-data';
 
@@ -12,7 +10,9 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ data: seedData.income });
     }
 
-    const { userId } = auth();
+    const { prisma } = await import('@/lib/prisma');
+    const { auth } = await import('@clerk/nextjs/server');
+    const { userId } = await auth();
 
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -51,7 +51,9 @@ export async function POST(request: NextRequest) {
       }, { status: 201 });
     }
 
-    const { userId } = auth();
+    const { prisma } = await import('@/lib/prisma');
+    const { auth } = await import('@clerk/nextjs/server');
+    const { userId } = await auth();
 
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -89,3 +91,5 @@ export async function POST(request: NextRequest) {
     );
   }
 }
+
+

@@ -7,7 +7,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 export function DashboardSummary() {
   const { data, isLoading, error } = useDashboard();
 
-  if (isLoading) {
+  if (isLoading || !data) {
     return (
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {[...Array(6)].map((_, i) => (
@@ -21,42 +21,38 @@ export function DashboardSummary() {
     return <div className="text-destructive">Failed to load dashboard</div>;
   }
 
-  const stats = [
-    {
-      title: 'Monthly Income',
-      value: formatCurrency(data.monthlyIncome),
-      description: 'Total income this month',
-    },
-    {
-      title: 'Monthly Expenses',
-      value: formatCurrency(data.monthlyExpenses),
-      description: 'Total spent this month',
-    },
-    {
-      title: 'Total Savings',
-      value: formatCurrency(data.totalSavings),
-      description: 'Across all goals',
-    },
-    {
-      title: 'Business Fund',
-      value: formatCurrency(data.businessFund),
-      description: 'Business investments',
-    },
-    {
-      title: 'Learning Fund',
-      value: formatCurrency(data.learningFund),
-      description: 'Personal growth',
-    },
-    {
-      title: 'Family Fund',
-      value: `${formatCurrency(data.familySupportTotal)} of ${formatCurrency(
-        data.familySupportGoal
-      )}`,
-      description: `${Math.round(
-        (data.familySupportTotal / data.familySupportGoal) * 100
-      )}%`,
-    },
-  ];
+   const stats = [
+      {
+        title: 'Monthly Income',
+        value: formatCurrency(data.monthlyIncome),
+        description: 'Total income this month',
+      },
+      {
+        title: 'Monthly Expenses',
+        value: formatCurrency(data.monthlyExpenses),
+        description: 'Total spent this month',
+      },
+      {
+        title: 'Total Savings',
+        value: formatCurrency(data.totalSavings),
+        description: 'Your total savings',
+      },
+      {
+        title: 'Business Fund',
+        value: formatCurrency(data.businessFund),
+        description: 'For business investments',
+      },
+      {
+        title: 'Learning Fund',
+        value: formatCurrency(data.learningFund),
+        description: 'For education and skills',
+      },
+      {
+        title: 'Family Support',
+        value: formatCurrency(data.familySupportTotal),
+        description: `Support provided: ${formatCurrency(data.familySupportTotal)}/${formatCurrency(data.familySupportGoal)}`,
+      },
+    ];
 
   return (
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">

@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/lib/api';
-import { Expense, ExpenseFormData } from '@/types';
+import { Expense } from '@/types';
+import { ExpenseFormData } from '@/types/form';
 
 export function useExpenses() {
   return useQuery({

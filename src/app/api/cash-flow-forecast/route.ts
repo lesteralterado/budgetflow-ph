@@ -1,6 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
-import { auth } from '@clerk/nextjs/server';
 import { seedData } from '@/lib/seed-data';
 
 const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === 'true';
@@ -11,7 +9,9 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ data: seedData.cashFlowForecast });
     }
 
-    const { userId } = auth();
+    const { prisma } = await import('@/lib/prisma');
+    const { auth } = await import('@clerk/nextjs/server');
+    const { userId } = await auth();
     
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -40,17 +40,19 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  if (DEMO_MODE) {
-    const body = await request.json();
-    return NextResponse.json({ 
-      ...seedData.cashFlowForecast[0],
-      id: `cf-demo-${Date.now()}`,
-      forecastType: body.forecastType,
-    }, { status: 201 });
-  }
-
   try {
-    const { userId } = auth();
+    if (DEMO_MODE) {
+      const body = await request.json().catch(() => ({}));
+      return NextResponse.json({ 
+        ...seedData.cashFlowForecast[0],
+        id: `cf-demo-${Date.now()}`,
+        forecastType: body.forecastType || '30_days',
+      }, { status: 201 });
+    }
+
+    const { prisma } = await import('@/lib/prisma');
+    const { auth } = await import('@clerk/nextjs/server');
+    const { userId } = await auth();
     
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -119,3 +121,5 @@ export async function POST(request: NextRequest) {
     );
   }
 }
+
+

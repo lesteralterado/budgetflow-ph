@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/lib/api';
-import { SavingsGoal, SavingsGoalFormData } from '@/types';
+import { SavingsGoal } from '@/types';
+import { SavingsGoalFormData } from '@/types/form';
 
 export function useSavingsGoals() {
   return useQuery({

@@ -35,7 +35,6 @@ const ToastClose = React.forwardRef<
       'absolute right-2 top-2 rounded-md p-1 text-foreground/50 opacity-0 transition-opacity group-hover:opacity-100 group-[.destructive]:text-red-300 group-[.destructive]:hover:text-red-50',
       className
     )}
-    toast={props.toast}
     {...props}
   >
     <X className="h-4 w-4" />

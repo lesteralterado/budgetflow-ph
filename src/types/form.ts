@@ -32,6 +32,16 @@ export interface RecurringBillFormData {
   status?: BillStatus;
 }
 
+export interface RecurringIncomeFormData {
+  name: string;
+  amount: number;
+  frequency: BillFrequency;
+  startDate: Date;
+  endDate?: Date;
+  autoGenerate?: boolean;
+  status?: 'Active' | 'Paused' | 'Cancelled';
+}
+
 export interface FamilySupportFormData {
   amount: number;
   date: Date;
@@ -80,4 +90,14 @@ export interface DashboardCharts {
   expenseByCategory: Record<ExpenseCategory, number>;
   weeklyCashFlow: Array<{ week: string; income: number; expenses: number }>;
   savingsGrowth: Array<{ date: string; amount: number }>;
+}
+
+export interface DashboardSummary {
+  monthlyIncome: number;
+  monthlyExpenses: number;
+  totalSavings: number;
+  businessFund: number;
+  learningFund: number;
+  familySupportTotal: number;
+  familySupportGoal: number;
 }

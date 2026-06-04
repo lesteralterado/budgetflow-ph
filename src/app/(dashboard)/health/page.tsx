@@ -1,6 +1,6 @@
 'use client';
 
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useMutation } from '@tanstack/react-query';
 import { api } from '@/lib/api';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
@@ -11,11 +11,10 @@ export default function HealthPage() {
     queryFn: () => api.financialHealth.get(),
   });
 
-  const { mutate, isPending } = useQuery({
-    queryKey: ['financial-health', 'calculate'],
-    queryFn: () => api.financialHealth.calculate(),
-    enabled: false,
-  });
+   const { mutate, isPending } = useMutation({
+     mutationKey: ['financial-health', 'calculate'],
+     mutationFn: () => api.financialHealth.calculate(),
+   });
 
   const getScoreLabel = (score: number) => {
     if (score >= 80) return 'Excellent';

@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { formatCurrency } from '@/lib/utils';
-import { BUDGET_ALLOCATION_PERCENTAGES } from '@/constants';
+import { BUDGET_ALLOCATION_PERCENTAGES } from '@/constants/index';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/lib/api';
 import { BudgetAllocationFormData } from '@/types/form';

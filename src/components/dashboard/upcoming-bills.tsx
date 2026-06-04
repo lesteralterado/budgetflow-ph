@@ -8,7 +8,7 @@ import { BillStatus } from '@/types';
 export function UpcomingBills() {
   const { data: bills, isLoading } = useUpcomingBills();
 
-  if (isLoading) {
+  if (isLoading || !bills) {
     return <Skeleton className="h-64 w-full" />;
   }
 

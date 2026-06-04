@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/lib/api';
-import { Income, IncomeFormData } from '@/types';
+import { Income } from '@/types';
 import { IncomeFormData } from '@/types/form';
 
 export function useIncome() {

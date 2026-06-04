@@ -15,15 +15,15 @@ import { Skeleton } from '@/components/ui/skeleton';
 export function SavingsLineChart() {
   const { data, isLoading } = useDashboardCharts();
 
-  if (isLoading) {
+  if (isLoading || !data) {
     return <Skeleton className="h-64 w-full" />;
   }
 
   return (
     <div className="rounded-lg border bg-card p-4">
       <h3 className="mb-4 text-lg font-semibold">Savings Growth</h3>
-      <ResponsiveContainer width="100%" height={250}>
-        <LineChart data={data.savingsGrowth}>
+<ResponsiveContainer width="100%" height={250}>
+        <LineChart data={data!.savingsGrowth}>
           <CartesianGrid strokeDasharray="3 3" />
           <XAxis
             dataKey="date"

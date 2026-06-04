@@ -1,6 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
-import { auth } from '@clerk/nextjs/server';
 import { seedData } from '@/lib/seed-data';
 
 const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === 'true';
@@ -11,7 +9,9 @@ export async function GET(request: NextRequest) {
       return NextResponse.json(seedData.dashboardSummary());
     }
 
-    const { userId } = auth();
+    const { prisma } = await import('@/lib/prisma');
+    const { auth } = await import('@clerk/nextjs/server');
+    const { userId } = await auth();
     
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -88,3 +88,5 @@ export async function GET(request: NextRequest) {
     );
   }
 }
+
+

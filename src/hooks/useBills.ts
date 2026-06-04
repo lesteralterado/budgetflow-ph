@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/lib/api';
-import { RecurringBill, RecurringBillFormData } from '@/types';
+import { RecurringBill } from '@/types';
+import { RecurringBillFormData } from '@/types/form';
 
 export function useBills() {
   return useQuery({

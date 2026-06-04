@@ -1,6 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
-import { auth } from '@clerk/nextjs/server';
 
 const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === 'true';
 
@@ -31,7 +29,9 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ data: seedNotifications });
     }
 
-    const { userId } = auth();
+    const { prisma } = await import('@/lib/prisma');
+    const { auth } = await import('@clerk/nextjs/server');
+    const { userId } = await auth();
     
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -60,18 +60,20 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  if (DEMO_MODE) {
-    const body = await request.json();
-    return NextResponse.json({ 
-      ...body, 
-      id: `notif-demo-${Date.now()}`,
-      isRead: false,
-      createdAt: new Date(),
-    }, { status: 201 });
-  }
-
   try {
-    const { userId } = auth();
+    if (DEMO_MODE) {
+      const body = await request.json().catch(() => ({}));
+      return NextResponse.json({ 
+        ...body, 
+        id: `notif-demo-${Date.now()}`,
+        isRead: false,
+        createdAt: new Date(),
+      }, { status: 201 });
+    }
+
+    const { prisma } = await import('@/lib/prisma');
+    const { auth } = await import('@clerk/nextjs/server');
+    const { userId } = await auth();
     
     if (!userId) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -105,3 +107,5 @@ export async function POST(request: NextRequest) {
     );
   }
 }
+
+
